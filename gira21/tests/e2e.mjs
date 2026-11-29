@@ -54,7 +54,7 @@ async function waitPhase(p, ph) { await p.waitForFunction((x) => window.__gira21
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'inicio sin scroll horizontal (390×844)');
   ok((await text(p, '#home-title')).includes('GIRA'), 'inicio muestra el nombre');
   ok((await text(p, '.tagline')) === 'Elige una carta. Gira. Decide hasta dónde llegar', 'frase de inicio exacta');
-  ok((await text(p, '.studio')).includes('Sebas AI Game Studio'), 'marca del estudio');
+  ok((await p.locator('.studio').textContent()).includes('Sebas AI Game Studio'), 'marca del estudio');
   await p.screenshot({ path: `${OUT}/01-inicio.png` });
   await p.click('#btn-how');
   ok((await text(p, '.callout')) === 'La ruleta modifica tu carta', 'cómo jugar: aclaración visible');
@@ -78,6 +78,8 @@ async function waitPhase(p, ph) { await p.waitForFunction((x) => window.__gira21
     return { cardsBottom: r('#cards').bottom, spinBottom: r('#btn-spin').bottom, standBottom: r('#btn-stand').bottom, h: innerHeight };
   });
   ok(vis.cardsBottom <= vis.h && vis.standBottom <= vis.h, 'cartas y acciones visibles en 390×844', JSON.stringify(vis));
+  const ov = await p.evaluate(() => ({ cards: document.getElementById('cards').getBoundingClientRect().bottom, dock: document.getElementById('btn-spin').getBoundingClientRect().top }));
+  ok(ov.cards <= ov.dock, 'las cartas no quedan tapadas por los botones (390×844)', JSON.stringify(ov));
   await p.click('.card[data-index="1"]');
   ok((await snap(p)).selected === 1, 'tocar una carta la selecciona');
   const n1 = (await snap(p)).cards[1];
@@ -144,7 +146,7 @@ async function waitPhase(p, ph) { await p.waitForFunction((x) => window.__gira21
   // R1: 6×2=12, 6×2=12 → 24 bust. R2: 6×2=12, +2 con 5 → 19, +0 con 2 → 21 exacto. R3: 3+1=4 y plantarse.
   const q = [
     ...hand(6), rm(3), OFF, ...hand(6), rm(3), OFF,          // R1
-    ...hand(6), rm(3), OFF, ...hand(5), rm(2), OFF, ...hand(2), rm(0), OFF, // R2
+    ...hand(6), rm(3), OFF, ...hand(5), rm(2), OFF, ...hand(2), rm(0), OFF, ...Array(108).fill(0.5), // R2 (+108: el confeti de 21 consume Math.random)
     ...hand(3), rm(1), OFF, ...hand(1),                       // R3
   ];
   const p = await newPage({}, q);
@@ -241,7 +243,7 @@ async function waitPhase(p, ph) { await p.waitForFunction((x) => window.__gira21
         if (await visualSector(p) !== lp.modIndex) mismatch++;
         const expectGain = lp.modifier.id === 'times2' ? lp.card * 2 : lp.card + lp.modifier.value;
         if (lp.gain !== expectGain || lp.total !== lp.before + expectGain) badCalc++;
-        if (s.phase === 'roundEnd') break;
+        if (['exact', 'bust'].includes(lp.status)) break;          // la ronda termina sola
         await waitPhase(p, 'choosing');
       }
       await waitPhase(p, 'roundEnd');
@@ -301,6 +303,8 @@ for (const [name, vp] of [['iPhone SE 375×667', { width: 375, height: 667 }], [
     cardsBottom: document.getElementById('cards').getBoundingClientRect().bottom, h: innerHeight }));
   ok(m.ow <= 0, `${name}: sin scroll horizontal`, JSON.stringify(m));
   ok(m.standBottom <= m.h + 1 && m.spinBottom <= m.h + 1, `${name}: acciones visibles (dock fijo abajo)`, JSON.stringify(m));
+  const spinTop = await p.evaluate(() => document.getElementById('btn-spin').getBoundingClientRect().top);
+  m.cardsBottom <= spinTop + 1 ? ok(true, `${name}: cartas sin tapar`) : console.log(`INFO  ${name}: pantalla pequeña, las cartas se desplazan bajo los botones (scroll vertical permitido)`);
   await p.screenshot({ path: `${OUT}/11-${vp.width}x${vp.height}.png` });
   await p.ctx.close();
 }

@@ -151,6 +151,7 @@ function render() {
   spin.textContent = s.canSpin ? `Girar con el ${s.cards[s.selected]}` : 'Girar';
   $('btn-stand').disabled = !s.canStand;
   const ended = s.phase === 'roundEnd';
+  $('cards').style.visibility = ended ? 'hidden' : '';
   $('actions').hidden = ended;
   $('roundend').hidden = !ended;
   return s;
@@ -291,6 +292,9 @@ function finish() {
   });
   $('final-best').textContent = `${store.getBest() ?? s.total} / ${MAX_SCORE}`;
   show('final', '#final-title');
+  // Protege contra el doble toque en "Ver resultado": el 2.º toque caería sobre "Jugar otra vez".
+  ['btn-again', 'btn-home'].forEach((id) => { $(id).disabled = true; });
+  later(() => ['btn-again', 'btn-home'].forEach((id) => { $(id).disabled = false; }), 700);
   if (isRecord) { audio.sfx.record(); if (!reduced()) confetti(30); }
   refreshBest();
 }
@@ -330,6 +334,7 @@ function startGame() {
   $('screen-game').classList.remove('shaking');
   $('fx').textContent = '';
   $('btn-next').disabled = false;
+  ['btn-again', 'btn-home'].forEach((id) => { $(id).disabled = false; });
   setWheel(0, 0);
   show('game');
   beginRoundUI();
