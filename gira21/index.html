@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082B24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GIRA 21">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="GIRA 21 — Elige una carta. Gira. Decide hasta dónde llegar. Un juego de Sebas AI Game Studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23082B24'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23BEF264' stroke-width='10' stroke-dasharray='40 20'/%3E%3Ctext x='50' y='62' font-size='34' font-weight='900' text-anchor='middle' fill='%23F8FAFC' font-family='sans-serif'%3E21%3C/text%3E%3C/svg%3E">
+<title>GIRA 21 · Sebas AI Game Studio</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- INICIO -->
+  <main id="screen-home" class="screen" aria-labelledby="home-title">
+    <div class="home-inner">
+      <p class="studio">Sebas AI Game Studio</p>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200" class="logo-wheel"><g id="logo-sectors"></g><circle r="22" fill="#082B24"/></svg>
+      </div>
+      <h1 id="home-title" tabindex="-1">GIRA <span>21</span></h1>
+      <p class="tagline">Elige una carta. Gira. Decide hasta dónde llegar</p>
+      <div class="home-actions">
+        <button class="btn btn-primary" id="btn-play" type="button">Jugar</button>
+        <button class="btn btn-secondary" id="btn-how" type="button">Cómo jugar</button>
+      </div>
+      <p class="best-line">Mejor resultado: <strong id="home-best">—</strong></p>
+    </div>
+  </main>
+
+  <!-- CÓMO JUGAR -->
+  <section id="screen-how" class="screen" aria-labelledby="how-title" hidden>
+    <div class="how-inner">
+      <h2 id="how-title" tabindex="-1">Cómo jugar</h2>
+      <p class="callout">La ruleta modifica tu carta</p>
+
+      <div class="example" role="img" aria-label="Ejemplo: carta 4, ruleta ×2, la carta vale 8">
+        <div class="mini-card">4</div>
+        <span class="ex-op">+</span>
+        <div class="mini-wheel"><span>+0</span><span>+1</span><span>+2</span><span class="hit">×2</span></div>
+        <span class="ex-op">=</span>
+        <div class="mini-result">8</div>
+      </div>
+      <p class="example-note">Carta 4 y ruleta <b>×2</b> suman <b>+8</b> a tu ronda.</p>
+
+      <ul class="rules">
+        <li><b>Tres rondas.</b> En cada una, intenta acercarte a 21 sin pasarte.</li>
+        <li><b>Elige una carta</b> (1 al 6) y toca <em>Girar</em>. La ruleta da +0, +1, +2 o ×2 y solo cambia esa carta.</li>
+        <li><b>Me planto</b> conserva los puntos de la ronda y la termina. Se habilita tras tu primera jugada.</li>
+        <li><b>Llegar a 21</b> exacto conserva 21 puntos y cierra la ronda.</li>
+        <li><b>Pasarte de 21</b> deja la ronda en 0 puntos.</li>
+        <li>Máximo posible: <b>63 puntos</b>.</li>
+      </ul>
+      <button class="btn btn-primary" id="btn-how-close" type="button">Entendido, volver</button>
+    </div>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="screen-game" class="screen" aria-label="Partida" hidden>
+    <header class="topbar">
+      <div class="round-info">
+        <span class="round-label" id="round-label">Ronda 1 de 3</span>
+        <span class="banked">Acumulado: <strong id="banked">0</strong></span>
+      </div>
+      <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" aria-label="Silenciar sonido">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="snd-on" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/><path id="snd-off" d="M3 9v6h4l5 4V5L7 9H3zm12.6 3 2.4-2.4-1.4-1.4-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z" fill="currentColor" hidden/></svg>
+      </button>
+    </header>
+
+    <div class="score-block" id="score-block" data-tension="">
+      <div class="score" aria-hidden="true"><span id="score-num">0</span><span class="score-target"> / 21</span></div>
+      <span class="sr-only" id="score-sr">Puntaje de la ronda: 0 de 21</span>
+      <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
+    </div>
+
+    <p class="message" id="message" role="status" aria-live="polite" aria-atomic="true">Elige una carta</p>
+
+    <div class="wheel-wrap" id="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <svg class="wheel" id="wheel" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g id="wheel-rot"><g id="wheel-sectors"></g></g>
+        <circle r="17" class="hub"/>
+      </svg>
+      <div class="hub-label" id="hub-label" aria-hidden="true"></div>
+    </div>
+
+    <div class="cards" id="cards" role="group" aria-label="Elige una carta"></div>
+
+    <div class="dock" id="dock">
+      <div class="actions" id="actions">
+        <button class="btn btn-primary" id="btn-spin" type="button" disabled>Girar</button>
+        <button class="btn btn-secondary" id="btn-stand" type="button" disabled>Me planto</button>
+      </div>
+      <div class="roundend" id="roundend" hidden>
+        <p class="re-title" id="re-title" tabindex="-1"></p>
+        <p class="re-pts" id="re-pts"></p>
+        <button class="btn btn-primary" id="btn-next" type="button">Siguiente ronda</button>
+      </div>
+    </div>
+
+    <div class="round-banner" id="round-banner" aria-hidden="true"></div>
+    <div class="fx-layer" id="fx" aria-hidden="true"></div>
+  </section>
+
+  <!-- RESULTADO FINAL -->
+  <section id="screen-final" class="screen" aria-labelledby="final-title" hidden>
+    <div class="final-inner">
+      <h2 id="final-title" tabindex="-1">Resultado final</h2>
+      <div class="final-total"><span id="final-total">0</span><small> / 63</small></div>
+      <p class="record" id="record" hidden>★ ¡Nuevo récord! ★</p>
+      <ol class="breakdown" id="breakdown"></ol>
+      <p class="best-line">Mejor resultado: <strong id="final-best">—</strong></p>
+      <div class="home-actions">
+        <button class="btn btn-primary" id="btn-again" type="button">Jugar otra vez</button>
+        <button class="btn btn-secondary" id="btn-home" type="button">Inicio</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script type="module" src="js/main.js"></script>
+<noscript><p style="color:#fff;padding:24px">GIRA 21 necesita JavaScript.</p></noscript>
+</body>
+</html>
