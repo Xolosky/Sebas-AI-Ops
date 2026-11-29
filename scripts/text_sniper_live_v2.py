@@ -10,7 +10,10 @@ import time
 from datetime import datetime
 from PIL import ImageGrab, Image
 import subprocess
+import sys
 import ctypes
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from sebas_ai_config import TESSERACT_PATH, OUTPUT_FOLDER, VSCODE_PATH
 ctypes.windll.user32.SetProcessDPIAware()
 
 
@@ -22,11 +25,8 @@ EMOJIS = {
     "done": "✅"
 }
 
-# Tesseract path
-pytesseract.pytesseract.tesseract_cmd = r"C:\Zpython\OCR\Tesseract-OCR\tesseract.exe"
+pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
 
-# Output folder
-OUTPUT_FOLDER = r"C:\Zpython\OCR\Salidas"
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 # =============================
@@ -37,8 +37,7 @@ def print_step(number, message):
 
 def open_txt_in_vscode(path):
     try:
-        vscode_path = r"C:\Users\s.arevalo.munoz\AppData\Local\Programs\Microsoft VS Code\Code.exe"
-        subprocess.Popen([vscode_path, path])
+        subprocess.Popen([VSCODE_PATH or "code", path], shell=not VSCODE_PATH)
     except Exception as e:
         print(f"{EMOJIS['error']} Failed to open VSCode: {e}")
 
