@@ -3,7 +3,9 @@
 # =============================
 import os
 import json
-import time
+import sys
+import subprocess
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import pandas as pd
 from datetime import datetime
 from selenium import webdriver
@@ -20,12 +22,9 @@ EMOJIS = {
     "pause": "⏸️"
 }
 
-# Constants
-EDGE_DEBUG_PORT = 9222
-EDGE_USER_DIR = r"C:\\ZedgeTemp"
-EDGE_DRIVER_PATH = r"C:\\Zpython\\edgedriver_win64\\msedgedriver.exe"
-START_URL = "https://jira.tools.digital.engie.com/browse/GET5-1132"
-OUTPUT_FOLDER = r"C:\\Zpython\\OCR\\Salidas"
+# Constants (configurables en .env, ver src/sebas_ai_config.py)
+from sebas_ai_config import (EDGE_DEBUG_PORT, EDGE_USER_DIR, EDGE_DRIVER_PATH,
+                             JIRA_URL as START_URL, OUTPUT_FOLDER)
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M")
@@ -40,7 +39,11 @@ def print_step(number, message):
 
 def launch_edge_with_debug():
     print_step(1, "Launching Edge with remote debugging...")
-    os.system(f"start msedge --remote-debugging-port={EDGE_DEBUG_PORT} --user-data-dir={EDGE_USER_DIR} {START_URL}")
+    if not START_URL:
+        raise SystemExit(f"{EMOJIS['error']} Define JIRA_URL en .env")
+    subprocess.Popen(["cmd", "/c", "start", "", "msedge",
+                      f"--remote-debugging-port={EDGE_DEBUG_PORT}",
+                      f"--user-data-dir={EDGE_USER_DIR}", START_URL])
 
 def connect_to_edge():
     print_step(2, "Connecting to Edge instance")
@@ -114,7 +117,7 @@ def save_outputs(data):
 # ▶️ 4. EXECUTION ENTRY POINT
 # =============================
 def main():
-    print(f"{EMOJIS['start']} Starting Sebas AI Field Sniffer for Edge (v2.0 with MultiTag)")
+    print(f"{EMOJIS['start']} Starting Sebas AI Field Sniffer for Edge (with MultiTag)")
     launch_edge_with_debug()
     input(f"{EMOJIS['pause']} Press ENTER once you have logged in and opened the JIRA page...")
 

@@ -1,1 +1,0 @@
-"""Notas y documentación del proyecto.""" 
