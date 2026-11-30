@@ -7,3 +7,7 @@ __pycache__/
 *.zip
 logs/*
 !logs/.gitkeep
+
+# reanimate
+.claude/skills/reanimate/scripts/node_modules/
+.reanimate/
