@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Banco">
+<polygon points="150,22 282,98 18,98" fill="#1E3A8A"/>
+<rect x="30" y="98" width="240" height="14" fill="#1D4ED8"/>
+<circle cx="150" cy="68" r="22" fill="#FFF8E7"/><text x="150" y="78" text-anchor="middle" font-family="Montserrat,Poppins,Arial,sans-serif" font-weight="900" font-size="30" fill="#1D4ED8">$</text>
+<g fill="#3B82F6"><rect x="46" y="120" width="30" height="120" rx="4"/><rect x="100" y="120" width="30" height="120" rx="4"/><rect x="170" y="120" width="30" height="120" rx="4"/><rect x="224" y="120" width="30" height="120" rx="4"/></g>
+<g fill="#93C5FD"><rect x="52" y="120" width="6" height="120"/><rect x="106" y="120" width="6" height="120"/><rect x="176" y="120" width="6" height="120"/><rect x="230" y="120" width="6" height="120"/></g>
+<rect x="24" y="240" width="252" height="16" rx="4" fill="#1D4ED8"/><rect x="12" y="256" width="276" height="22" rx="4" fill="#1E3A8A"/>
+<rect x="136" y="170" width="28" height="70" rx="6" fill="#1E3A8A"/>
+</svg>
