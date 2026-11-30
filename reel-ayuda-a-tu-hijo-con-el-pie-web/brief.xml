@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<reel id="reel-ayuda-a-tu-hijo-con-el-pie-santiago-nunoa" plataforma="Instagram Reels" pais="Chile" ciudad="Santiago - Ñuñoa" idioma="Español (Chile)" formato="vertical 9:16" resolucion="1080x1920" fps="30" duracion_estimada_seg="24" tema="Ayuda a tu hijo con el pie de su primer depto">
+  <metadata>
+    <titulo>AYUDA A TU HIJO CON EL PIE DE SU PRIMER DEPTO</titulo>
+    <gancho>En vez de que se vaya a los 18, que viva contigo hasta los 23 y que te pague un aporte mensual. Ese aporte se convierte en su pie.</gancho>
+    <cta_final>¿Quieres más estrategias como esta? Sígueme.</cta_final>
+    <tono>Educativo, aspiracional, directo, familiar. Sin promesas de riqueza rápida.</tono>
+    <publico_objetivo>Padres en Santiago con hijos entre 16 y 23 años, que quieren ayudar sin regalar todo.</publico_objetivo>
+    <mensaje_clave>El arriendo que tu hijo pagaría afuera, mejor que lo pague en casa y se transforme en ahorro para su pie.</mensaje_clave>
+  </metadata>
+  <estilo_visual>
+    <tipo_animacion>Video real / fotos de depto con texto animado grande encima. Recrear desde cero, no copiar fotos ni clips del reel original.</tipo_animacion>
+    <paleta>
+      <color uso="fondo_titulo" hex="#F5E9D3" nota="Beige claro, igual que el original pero recreado"/>
+      <color uso="texto_principal" hex="#FFFFFF" nota="Blanco con sombra / borde oscuro para legibilidad"/>
+      <color uso="texto_destaque" hex="#F2C94C" nota="Amarillo dorado para numeros clave"/>
+      <color uso="texto_secundario" hex="#1A1A1A" nota="Negro para subtitulos"/>
+    </paleta>
+    <tipografia>
+      <familia>Sans-serif gruesa, condensada, estilo Reels inmobiliario</familia>
+      <jerarquia>1. Numero grande (UF + CLP) / 2. Frase en mayusculas / 3. Aclaracion chica</jerarquia>
+      <regla>Siempre mostrar UF + CLP juntos. Formato chileno con puntos: $14.918.360. Nunca usar formato USD.</regla>
+    </tipografia>
+    <elementos_recurrentes>Depto en Ñuñoa (exterior + cocina + baño + dormitorio + terraza), numeros gigantes en pantalla, transiciones suaves</elementos_recurrentes>
+    <musica_y_audio>
+      <voz_en_off>Voz en off en español chileno, ritmo calmado, frases cortas</voz_en_off>
+      <musica>Musica libre de derechos, aspiracional, suave. No copiar la musica del original.</musica>
+      <efectos>Pop suave al aparecer cada numero, whoosh leve en transiciones</efectos>
+    </musica_y_audio>
+    <iluminacion_good>
+      <direccion_sol>Luz lateral consistente desde la izquierda en todas las escenas, no cambiar de lado</direccion_sol>
+      <relleno_frio>Sombras con relleno azulado frio, nunca negro puro</relleno_frio>
+      <borde_luminoso>Borde luminoso sutil en personajes, depto y tarjetas de numeros clave</borde_luminoso>
+      <glow_fog_escena_final>Si: ventanas con brillo calido amarillo, fondo con degradado morado a durazno, niebla / desenfoque suave atras</glow_fog_escena_final>
+      <prohibido>Fondo gris plano / FLAT LIGHT como resultado final</prohibido>
+    </iluminacion_good>
+  </estilo_visual>
+  <personajes>
+    <personaje id="P01" rol="padre_madre" nombre="Padre / Madre">
+      <descripcion_visual>Adulto chileno, ropa casual, en su depto en Ñuñoa. Recrear desde cero, no usar la imagen del autor original.</descripcion_visual>
+      <estado_inicial>Quiere ayudar a su hijo pero no sabe como, sin endeudarse el / ella</estado_inicial>
+      <estado_final>Con un plan claro: 5 años de aporte en casa = pie juntado</estado_final>
+    </personaje>
+    <personaje id="P02" rol="hijo" nombre="Hijo / Hija">
+      <descripcion_visual>Joven de 18 a 23 años, ropa casual, estudiando o trabajando</descripcion_visual>
+      <estado_inicial>Vive en casa, sin ahorro para el pie</estado_inicial>
+      <estado_final>A los 23 años tiene 360 UF ahorradas para su pie y habito de pagar su vivienda</estado_final>
+    </personaje>
+  </personajes>
+  <nota_analisis>ERROR DEL VIDEO ORIGINAL - CORREGIDO EN ESTA VERSION: El reel original dice: hijo paga $700 USD/mo por 5 años y junta $30.000 USD. Matematica real: $700 x 60 meses = $42.000 USD, no $30.000 USD. Para juntar $30.000 USD con $700/mo bastarian 43 meses (3 años 7 meses). En la version Chile corregimos la cuenta y la hacemos explicita: 6 UF x 60 meses = 360 UF = $14.918.360 CLP. Tampoco decimos que con eso alcanza el pie completo: es una parte importante del pie, el resto se completa con ahorro propio / ayuda familiar / subsidio si aplica. El video original tampoco explica que el hijo debe tener renta demostrable para que el banco le de el credito a los 23 años.</nota_analisis>
+  <datos_financieros moneda="UF + CLP" pais="Chile">
+    <supuestos>UF de referencia: 1 UF = $41.439,89 CLP al 30-11-2026 (SII / Banco Central). Tasa hipotecaria promedio: 4,10% anual en UF, octubre 2026, Banco Central. Arriendo de referencia Ñuñoa 2 dormitorios: 12 a 14,5 UF/mo en avisos de noviembre 2026, por eso el aporte de 6 UF en casa es menor que arrendar afuera. Todos los numeros son ejemplo educativo con supuestos.</supuestos>
+    <compra>
+      <depto_ejemplo>Depto 2 dormitorios en Ñuñoa, ejemplo educativo</depto_ejemplo>
+      <valor_total>2.800 UF = $116.031.692 CLP</valor_total>
+      <pie_20_porciento>560 UF = $23.206.338 CLP</pie_20_porciento>
+      <credito_hipotecario>2.240 UF = $92.825.354 CLP</credito_hipotecario>
+      <dividendo_estimado_30_anos>10,82 UF/mo = $448.531 CLP aprox. Solo dividendo, sin seguros ni contribuciones. Tasa 4,10% anual en UF, 30 años, ejemplo.</dividendo_estimado_30_anos>
+      <dividendo_estimado_25_anos>11,95 UF/mo = $495.106 CLP aprox. Solo dividendo, tasa 4,10% anual en UF, 25 años, ejemplo.</dividendo_estimado_25_anos>
+    </compra>
+    <flujo_mensual>
+      <aporte_hijo_en_casa>6 UF/mo = $248.639 CLP</aporte_hijo_en_casa>
+      <comparacion_arriendo_afuera>Arrendar afuera en Ñuñoa: 12 a 14,5 UF/mo = $497.279 a $600.828 CLP. En casa paga menos y ese dinero se ahorra.</comparacion_arriendo_afuera>
+      <ahorro_mensual>6 UF/mo se guardan en cuenta separada a nombre del hijo</ahorro_mensual>
+      <aporte_padres_al_dividendo_despues>3 UF/mo = $124.320 CLP. Ayuda de los padres al dividendo una vez que el hijo compra, ejemplo, no obligacion.</aporte_padres_al_dividendo_despues>
+      <dividendo_neto_con_ayuda_padres>10,82 UF - 3 UF = 7,82 UF/mo = $324.211 CLP aprox. Solo dividendo.</dividendo_neto_con_ayuda_padres>
+    </flujo_mensual>
+    <evolucion_5_anos>
+      <meses>60 meses (18 a 23 años)</meses>
+      <total_ahorrado>360 UF = $14.918.360 CLP</total_ahorrado>
+      <cobertura_pie>360 UF de 560 UF de pie = 64,3% del pie del ejemplo. Falta juntar 200 UF = $8.287.978 CLP con ahorro extra / subsidio / ayuda familiar.</cobertura_pie>
+    </evolucion_5_anos>
+    <refinanciamiento_chileno>No aplica cash-out refinance en este video. En Chile no existe un producto con ese nombre. Equivalente si mas adelante quiere refinanciar: refinanciamiento + credito con garantia hipotecaria, con nueva tasacion y evaluacion de renta. El banco no presta automatico: revisa renta, endeudamiento, tasacion y antiguedad laboral.</refinanciamiento_chileno>
+  </datos_financieros>
+  <escenas>
+    <escena id="S01" tiempo_estimado="0-3s" tipo="gancho">
+      <visual>Exterior de edificio / depto en Ñuñoa, luz lateral, cielo con degradado. Texto gigante encima.</visual>
+      <narracion>Ayuda a tu hijo con el pie de su primer depto</narracion>
+      <datos_en_pantalla>AYUDA A TU HIJO / CON EL PIE / DE SU PRIMER DEPTO</datos_en_pantalla>
+      <animacion>Texto entra con pop, numeros con glow calido. Sol desde la izquierda, sombras que anclan el edificio al suelo.</animacion>
+    </escena>
+    <escena id="S02" tiempo_estimado="3-6s" tipo="problema">
+      <visual>Interior depto, living vacio, luz lateral.</visual>
+      <narracion>En vez de que se vaya a los 18 años...</narracion>
+      <datos_en_pantalla>EN VEZ DE QUE SE VAYA / A LOS 18 AÑOS</datos_en_pantalla>
+      <animacion>Texto aparece frase por frase.</animacion>
+    </escena>
+    <escena id="S03" tiempo_estimado="6-9s" tipo="solucion_banco">
+      <visual>Cocina / living, ambiente hogar.</visual>
+      <narracion>Que viva contigo hasta los 23 años.</narracion>
+      <datos_en_pantalla>QUE VIVA CONTIGO / HASTA LOS 23 AÑOS</datos_en_pantalla>
+      <animacion>Numero 23 gigante.</animacion>
+    </escena>
+    <escena id="S04" tiempo_estimado="9-12s" tipo="flujo_arriendo">
+      <visual>Baño / dormitorio, luz lateral consistente.</visual>
+      <narracion>Y que te pague 6 UF al mes. Menos que arrendar afuera en Ñuñoa.</narracion>
+      <datos_en_pantalla>Y QUE TE PAGUE / 6 UF / MES = $248.639</datos_en_pantalla>
+      <animacion>Tarjeta de numero con sombra suave y glow calido.</animacion>
+    </escena>
+    <escena id="S05" tiempo_estimado="12-16s" tipo="tiempo_pasa">
+      <visual>Terraza / patio, atardecer suave.</visual>
+      <narracion>Guardas esos 6 UF en una cuenta a su nombre. En 5 años, 60 meses, son 360 UF.</narracion>
+      <datos_en_pantalla>EN UNA CUENTA / 6 UF x 60 MESES / = 360 UF = $14.918.360</datos_en_pantalla>
+      <animacion>Contador animado: 6 UF, 60 meses, total 360 UF.</animacion>
+    </escena>
+    <escena id="S06" tiempo_estimado="16-19s" tipo="climax">
+      <visual>Cocina, plano general, luz calida.</visual>
+      <narracion>Con eso ya tiene el 64% del pie de un depto de 2.800 UF en Ñuñoa. El resto lo completa con ahorro o subsidio.</narracion>
+      <datos_en_pantalla>64% DEL PIE / DE UN DEPTO 2.800 UF / PIE TOTAL 560 UF = $23.206.338</datos_en_pantalla>
+      <animacion>Barra de progreso 64% que se llena.</animacion>
+    </escena>
+    <escena id="S07" tiempo_estimado="19-22s" tipo="cierre_loop">
+      <visual>Dormitorio / living, luz calida final.</visual>
+      <narracion>Y después, si puedes, lo ayudas con 3 UF al mes a su dividendo. Dividendo de 10,82 UF, le quedan 7,82 UF.</narracion>
+      <datos_en_pantalla>AYUDA AL DIVIDENDO / 3 UF / MES = $124.320 / DIVIDENDO NETO 7,82 UF</datos_en_pantalla>
+      <animacion>Tarjeta dividendo con glow calido, fondo con degradado.</animacion>
+    </escena>
+    <escena id="S08" tiempo_estimado="22-24s" tipo="cta">
+      <visual>Exterior atardecer Ñuñoa, glow + fog, fondo degradado morado a durazno.</visual>
+      <narracion>¿Quieres más estrategias como esta? Sígueme.</narracion>
+      <datos_en_pantalla>¿QUIERES MÁS ESTRATEGIAS / COMO ESTA? / SÍGUEME</datos_en_pantalla>
+      <animacion>Texto final con glow calido, fondo con profundidad, niebla suave.</animacion>
+    </escena>
+  </escenas>
+  <para_reanimate>
+    <instruccion>Usa la skill reanimate. No edites el video original. Recrea la animacion en codigo web (HTML/CSS/SVG) con los datos de este XML, personajes y graficos desde cero. Aplica reglas de iluminacion GOOD: una direccion de luz lateral consistente, sombras que anclan al suelo, relleno frio en sombras (nunca negro puro), borde luminoso sutil en personajes/elementos clave, y en escena final glow calido + fondo con degradado y profundidad. Prohibido fondo gris plano / flat light como resultado final.</instruccion>
+    <prompt_sugerido>Usa la skill reanimate. Clona este reel como version web vertical 9:16, 1080x1920, 30fps, con 8 escenas segun el XML reel-ayuda-a-tu-hijo-con-el-pie-santiago-nunoa.xml. Usa UF + CLP con formato chileno, numeros gigantes, paleta beige / blanco / dorado, iluminacion GOOD con sol lateral desde la izquierda, sombras con relleno frio, borde luminoso, y escena final con glow calido + degradado morado a durazno. No copies fotos, musica ni logos del original, recrea todo desde cero en SVG/CSS.</prompt_sugerido>
+  </para_reanimate>
+  <advertencias>
+    <advertencia>Los tiempos son storyboard estimado, no timecodes oficiales.</advertencia>
+    <advertencia>Los números son ejemplo educativo con supuestos.</advertencia>
+    <advertencia>Contenido educativo, no es asesoría financiera.</advertencia>
+    <advertencia>El banco no presta automático: revisa renta, endeudamiento, tasación y antigüedad laboral. El hijo a los 23 años debe tener renta demostrable.</advertencia>
+    <advertencia>En Chile no existe producto llamado cash-out refinance. Equivalente: refinanciamiento + crédito con garantía hipotecaria, con nueva tasación.</advertencia>
+  </advertencias>
+</reel>
