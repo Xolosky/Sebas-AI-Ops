@@ -75,7 +75,8 @@
     label.textContent = 'ESCENA ' + (i + 1) + '/8 · ' + sc.dataset.name.toUpperCase();
     caption.textContent = sc.dataset.narr;
     var av = document.getElementById('yasavatar');
-    av.src = 'assets/yas-' + (sc.dataset.yas || 'explicando') + '.jpg';
+    var pose = 'assets/yas-' + (sc.dataset.yas || 'explicando') + '.jpg';
+    av.src = (window.REEL_ASSETS && window.REEL_ASSETS[pose]) || pose; // REEL_ASSETS: mapa del preview autocontenido
     av.classList.remove('swap'); void av.offsetWidth; av.classList.add('swap');
     stage.classList.toggle('dark', !!sc.dataset.dark);
 
